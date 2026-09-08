@@ -5,6 +5,7 @@ import wasm from "vite-plugin-wasm";
 
 export default defineConfig({
   plugins: [react(), wasm()],
+  base: '/GalacticDelivery/',
   optimizeDeps: {
     exclude: ["@babylonjs/havok"],
   },

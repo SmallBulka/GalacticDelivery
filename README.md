@@ -22,6 +22,33 @@ npm run build
 npm run preview
 ```
 
+## Деплой на GitHub Pages
+
+Репозиторий на GitHub должен называться **`GalacticDelivery`** — в `vite.config.ts` указан `base: '/GalacticDelivery/'`.
+
+### Первый раз
+
+1. Создайте пустой репозиторий на [github.com/new](https://github.com/new) с именем `GalacticDelivery`.
+2. Привяжите remote и отправьте код:
+
+```bash
+git remote add origin https://github.com/<ваш-логин>/GalacticDelivery.git
+git push -u origin main
+```
+
+3. На GitHub: **Settings → Pages → Build and deployment → Source** → выберите **GitHub Actions**.
+4. После push в `main` workflow соберёт проект и опубликует его. Сайт будет доступен по адресу:
+
+`https://<ваш-логин>.github.io/GalacticDelivery/`
+
+### Ручной деплой (альтернатива)
+
+```bash
+npm run deploy
+```
+
+Затем в **Settings → Pages** выберите ветку **`gh-pages`**, папку **`/ (root)`**.
+
 ## Как играть
 
 1. **Энергия** тратится в полёте (полоска / процент на спидометре слева внизу).  
