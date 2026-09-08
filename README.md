@@ -36,18 +36,34 @@ git remote add origin https://github.com/<ваш-логин>/GalacticDelivery.gi
 git push -u origin main
 ```
 
-3. На GitHub: **Settings → Pages → Build and deployment → Source** → выберите **GitHub Actions**.
-4. После push в `main` workflow соберёт проект и опубликует его. Сайт будет доступен по адресу:
+3. На GitHub: **Settings → Pages → Build and deployment → Source** → выберите **Deploy from a branch**.
+4. Branch: **`gh-pages`**, folder: **`/ (root)`**.
+5. После `npm run deploy` сайт будет доступен по адресу:
 
-`https://<ваш-логин>.github.io/GalacticDelivery/`
+`https://SmallBulka.github.io/GalacticDelivery/`
 
-### Ручной деплой (альтернатива)
+> **Важно:** не выбирайте ветки `main` или `old-code` — там исходники, а не сборка.  
+> Ошибка `404 src/main.tsx` как раз означает, что Pages отдаёт dev-версию `index.html`.
+
+### Автодеплой через GitHub Actions (опционально)
+
+Если push в `main` прошёл успешно: **Settings → Pages → Source → GitHub Actions**.
+
+### Ручной деплой
 
 ```bash
 npm run deploy
 ```
 
-Затем в **Settings → Pages** выберите ветку **`gh-pages`**, папку **`/ (root)`**.
+Затем подождите 1–2 минуты и откройте:
+
+`https://SmallBulka.github.io/GalacticDelivery/`
+
+### Если видите белый экран или 404
+
+1. Открывайте URL **с `/GalacticDelivery/`** в конце (не корень github.io).
+2. Жёсткое обновление: **Ctrl+Shift+R**.
+3. Проверьте, что в Pages выбрана ветка **`gh-pages`**, а не `main`.
 
 ## Как играть
 
