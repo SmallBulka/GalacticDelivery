@@ -1,11 +1,11 @@
+import { createSkyMaterial, toSun } from "./SolarMaterials";
 import {
-  BackgroundMaterial,
+  Color3,
   CubeTexture,
   HemisphericLight,
   MeshBuilder,
-  PointLight,
+  DirectionalLight,
   Scene,
-  Texture,
   Vector3,
 } from "@babylonjs/core";
 import { WORLD_SIZE, WorldBounds } from "../world/WorldBounds";
@@ -15,8 +15,14 @@ import { WORLD_SIZE, WorldBounds } from "../world/WorldBounds";
  */
 export const SceneEnvironment = {
   createLights(scene: Scene): void {
-    new HemisphericLight("light1", new Vector3(1, 1, 0), scene);
-    new PointLight("pointLight", new Vector3(100, 100, 100), scene);
+    const sun = new DirectionalLight("sun", toSun.negate(), scene);
+    sun.diffuse = new Color3(0.83, 0.93, 1);
+    sun.intensity = 1.48;
+    const fill = new HemisphericLight("starlight", Vector3.Up(), scene);
+    fill.diffuse = new Color3(0.68, 0.8, 1);
+    fill.groundColor = new Color3(0.32, 0.41, 0.62);
+    fill.intensity = 0.13;
+    scene.environmentIntensity = 0.22;
   },
 
   createSkybox(scene: Scene): void {
@@ -27,11 +33,7 @@ export const SceneEnvironment = {
     );
 
     const skybox = MeshBuilder.CreateBox("skyBox", { size: 8000 }, scene);
-    const skyboxMaterial = new BackgroundMaterial("skyBoxMaterial", scene);
-    skyboxMaterial.reflectionTexture = skyboxTexture;
-    skyboxMaterial.reflectionTexture.coordinatesMode = Texture.SKYBOX_MODE;
-    skyboxMaterial.backFaceCulling = false;
-    skybox.material = skyboxMaterial;
+    skybox.material = createSkyMaterial(scene, skyboxTexture);
     skybox.infiniteDistance = true;
     skybox.ignoreCameraMaxZ = true;
     skybox.isPickable = false;

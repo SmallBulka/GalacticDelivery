@@ -39,6 +39,7 @@ const FRAGILE_DAMAGE_TOAST =
   "Груз поврежден, вернитесь и возьмите новый";
 
 export interface QuestUIBundle {
+  hudRoot: HTMLElement;
   questDialog: QuestDialogUI;
   scanProgress: ScanProgressUI;
   packageChoice: PackageChoiceDialogUI;
@@ -109,7 +110,7 @@ export class QuestManager {
   initialize(): void {
     this.planets = this.planetManager.createAllQuestPlanets();
     this.stats.beginSession();
-    this.waypoint = new TargetWaypointIndicator(this.scene);
+    this.waypoint = new TargetWaypointIndicator(this.ui.hudRoot);
     this.selectedQuestId = "orbit_scanner";
     this.activateSelectedMarkers();
     this.refreshList();
@@ -158,7 +159,7 @@ export class QuestManager {
 
     this.updateQuestMarkersVisibility();
     this.updateCompassTarget();
-    this.waypoint.update(shipPos, this.getShipWorldMatrix(), this.elapsed);
+    this.waypoint.update(shipPos, this.getShipWorldMatrix());
 
     const questId = this.selectedQuestId;
     const phase = this.getPhase(questId);

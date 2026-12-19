@@ -1,12 +1,11 @@
+import { createAtmosphere } from "../scenes/SolarMaterials";
 import {
-  Color3,
   Color4,
-  Engine,
   GlowLayer,
   Mesh,
   NoiseProceduralTexture,
   Scene,
-  StandardMaterial,
+  ShaderMaterial,
   Texture,
   Vector3,
 } from "@babylonjs/core";
@@ -45,7 +44,7 @@ export class PlanetManager {
   private readonly loadedChunks = new Map<string, boolean>();
   private readonly planetDiffuseCache = new Map<string, Texture>();
   private sharedBumpTexture?: Texture;
-  private readonly atmosphereMaterial: StandardMaterial;
+  private readonly atmosphereMaterial: ShaderMaterial;
   private readonly glowLayer: GlowLayer;
   private lastChunkUpdatePos = Vector3.Zero();
 
@@ -73,14 +72,7 @@ export class PlanetManager {
     this.generationDensity = config.generationDensity ?? 1;
     this.worldHalf = (config.worldSize ?? WORLD_SIZE) / 2;
 
-    this.atmosphereMaterial = new StandardMaterial(
-      "planetAtmosphereMaterial",
-      scene
-    );
-    this.atmosphereMaterial.emissiveColor = new Color3(0.2, 0.5, 0.5);
-    this.atmosphereMaterial.alpha = 0.1; //0.05
-    this.atmosphereMaterial.alphaMode = Engine.ALPHA_COMBINE;
-    this.atmosphereMaterial.backFaceCulling = false;
+    this.atmosphereMaterial = createAtmosphere(scene);
 
     this.glowLayer = new GlowLayer("sceneGlow", scene, {
       mainTextureFixedSize: 512,

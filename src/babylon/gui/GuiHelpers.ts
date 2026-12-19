@@ -31,7 +31,7 @@ export function getHudScale(texture: AdvancedDynamicTexture): number {
 
 export function bindHudResize(
   texture: AdvancedDynamicTexture,
-  onResize: (scale: number, width: number, height: number) => void
+  onResize: (scale: number, width: number, height: number) => void,
 ): void {
   const fire = () => {
     const size = texture.getSize();
@@ -45,13 +45,15 @@ export function createGlassPanel(
   name: string,
   width: string | number,
   height: string | number,
-  bright = false
+  bright = false,
 ): Rectangle {
   const panel = new Rectangle(name);
   panel.width = typeof width === "number" ? `${width}px` : width;
   panel.height = typeof height === "number" ? `${height}px` : height;
-  panel.thickness = bright ? 2 : 1;
-  panel.color = bright ? GuiStyles.colors.borderBright : GuiStyles.colors.border;
+  panel.thickness = 1;
+  panel.color = bright
+    ? GuiStyles.colors.borderBright
+    : GuiStyles.colors.border;
   panel.background = GuiStyles.colors.panelBg;
   panel.cornerRadius = GuiStyles.radius.lg;
   panel.isHitTestVisible = false;
@@ -106,8 +108,13 @@ export function styleSectionHeader(text: TextBlock, value: string): TextBlock {
   return text;
 }
 
-export function styleHudText(text: TextBlock, options?: { muted?: boolean; bold?: boolean }): void {
-  text.color = options?.muted ? GuiStyles.colors.textMuted : GuiStyles.colors.text;
+export function styleHudText(
+  text: TextBlock,
+  options?: { muted?: boolean; bold?: boolean },
+): void {
+  text.color = options?.muted
+    ? GuiStyles.colors.textMuted
+    : GuiStyles.colors.text;
   text.fontSize = GuiStyles.fontSize.body;
   text.textWrapping = true;
   text.isHitTestVisible = false;
@@ -126,7 +133,7 @@ export function styleValueText(text: TextBlock): void {
 export function createVerticalStack(
   name: string,
   spacing: number = GuiStyles.spacing.sm,
-  pointerBlocker = false
+  pointerBlocker = false,
 ): StackPanel {
   const stack = new StackPanel(name);
   stack.isVertical = true;
@@ -136,7 +143,11 @@ export function createVerticalStack(
   return stack;
 }
 
-export function addToPanel(parent: Rectangle, child: Control, padding = GuiStyles.spacing.md): void {
+export function addToPanel(
+  parent: Rectangle,
+  child: Control,
+  padding = GuiStyles.spacing.md,
+): void {
   child.paddingTop = `${padding}px`;
   child.paddingBottom = `${padding}px`;
   child.paddingLeft = `${padding}px`;
@@ -165,7 +176,7 @@ export function createModalShell(
   name: string,
   widthPx: number,
   heightPx: number,
-  options?: { zIndex?: number; showClose?: boolean }
+  options?: { zIndex?: number; showClose?: boolean },
 ): ModalShell {
   const showClose = options?.showClose !== false;
 
@@ -184,6 +195,20 @@ export function createModalShell(
   panel.verticalAlignment = Control.VERTICAL_ALIGNMENT_CENTER;
   panel.clipChildren = true;
   overlay.addControl(panel);
+  const fit = () => {
+    const { width, height } = texture.getSize();
+    panel.scaleX = panel.scaleY = Math.min(
+      1,
+      (width - 20) / widthPx,
+      (height - 20) / heightPx,
+    );
+  };
+  fit();
+  const engine = texture.getScene()?.getEngine();
+  const observer = engine?.onResizeObservable.add(fit);
+  texture.onDisposeObservable.add(() =>
+    engine?.onResizeObservable.remove(observer ?? null),
+  );
 
   const header = new Rectangle(`${name}Header`);
   header.width = "100%";
@@ -199,9 +224,10 @@ export function createModalShell(
   title.width = "100%";
   title.paddingLeft = showClose ? `${CLOSE_SIZE + EDGE * 2}px` : `${EDGE}px`;
   title.paddingRight = showClose ? `${CLOSE_SIZE + EDGE * 2}px` : `${EDGE}px`;
-  title.color = GuiStyles.colors.accentBright;
+  title.fontFamily = GuiStyles.fonts.title;
+  title.color = GuiStyles.colors.text;
   title.fontSize = GuiStyles.fontSize.title;
-  title.fontWeight = "700";
+  title.fontWeight = "600";
   title.textHorizontalAlignment = Control.HORIZONTAL_ALIGNMENT_CENTER;
   title.textVerticalAlignment = Control.VERTICAL_ALIGNMENT_CENTER;
   title.textWrapping = true;
@@ -214,7 +240,7 @@ export function createModalShell(
   closeButton.cornerRadius = GuiStyles.radius.sm;
   closeButton.thickness = 1;
   closeButton.color = GuiStyles.colors.border;
-  closeButton.background = GuiStyles.colors.dangerDark;
+  closeButton.background = "transparent";
   closeButton.fontSize = 16;
   closeButton.fontWeight = "700";
   closeButton.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_RIGHT;
@@ -259,7 +285,7 @@ export function createModalActionButton(
   name: string,
   label: string,
   kind: "primary" | "secondary" | "danger" | "warning" = "primary",
-  width = 140
+  width = 140,
 ): Button {
   const btn = Button.CreateSimpleButton(name, label);
   btn.width = `${width}px`;
@@ -285,7 +311,7 @@ export function createModalActionButton(
       btn.color = GuiStyles.colors.border;
       break;
     case "warning":
-      btn.background = "#c56a1a";
+      btn.background = "#593F21";
       btn.color = "rgba(255, 200, 120, 0.8)";
       break;
   }
@@ -298,6 +324,7 @@ export function createModalActionButton(
 
 export function createModalBodyText(name: string, height = 160): TextBlock {
   const text = new TextBlock(name);
+  text.fontFamily = GuiStyles.fonts.body;
   text.width = "100%";
   text.height = `${height}px`;
   text.color = GuiStyles.colors.text;

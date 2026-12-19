@@ -127,7 +127,7 @@ export class SpaceScene {
 
   private createCamera(): void {
     this.cameraManager = new CameraManager(this.scene, {
-      followOffset: new Vector3(0, 4.5, -20),
+      followOffset: new Vector3(0, 4.4, -22),
       positionSmoothness: 6,
       rotationSmoothness: 4,
     });
@@ -209,10 +209,7 @@ export class SpaceScene {
       this.audioManager
     );
     this.gameUI.initialize();
-    this.gameUI.bindKeyboardDisplay(
-      this.scene,
-      () => this.ship.getGamepadStickDisplay()
-    );
+
     this.ship.setControlsLockChecker(() => this.gameUI.isAnyModalOpen());
     this.ship.setOnRestart(() => {
       this.shipEnergy.reset();
@@ -276,15 +273,10 @@ export class SpaceScene {
         this.gameUI?.updateSpeedometer(
           speed,
           this.ship.getFlightSettings().maxSpeed,
-          this.shipEnergy.getEnergy(),
-          this.shipEnergy.getCratesCollected()
+          this.shipEnergy.getEnergy()
         );
 
-        if (this.shipTrail) {
-          const velocity =
-            this.ship.spaceShipAggregate.body.getLinearVelocity();
-          this.shipTrail.update(speed, velocity);
-        }
+        this.shipTrail?.update(input.thrust, dt);
       }
     });
   }
@@ -292,7 +284,7 @@ export class SpaceScene {
   private async initAsteroids(
     onProgress: (done: number, total: number) => void
   ): Promise<void> {
-    this.asteroidsController = new AsteroidsController(this.scene, WORLD_SIZE);
+    this.asteroidsController = new AsteroidsController(this.scene);
     await this.asteroidsController.initialize(onProgress);
   }
 

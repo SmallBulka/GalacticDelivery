@@ -11,7 +11,7 @@ import {
   Vector3,
   PhysicsShapeSphere,
 } from "@babylonjs/core";
-import { WORLD_SIZE, randomPointInWorld } from "./world/WorldBounds";
+import { randomPointInWorld } from "./world/WorldBounds";
 
 const ASTEROID_BATCH_SIZE = 200;
 const ASTEROID_RADIUS = 7;
@@ -49,7 +49,7 @@ export default class AsteroidsController {
   private activePhysics = new Map<number, ActiveAsteroidPhysics>();
   private frameCounter = 0;
 
-  constructor(scene: Scene, _worldSize = WORLD_SIZE) {
+  constructor(scene: Scene) {
     this.scene = scene;
     this.createAsteroidMaterial();
     this.createParentAsteroid();
@@ -74,7 +74,7 @@ export default class AsteroidsController {
     this.asteroidMaterial.diffuseTexture = noiseTexture;
     this.asteroidMaterial.specularColor = new Color3(0.1, 0.1, 0.1);
     // Без GlowLayer — умеренный emissive, чтобы не «мылить» кадр
-    this.asteroidMaterial.emissiveColor = new Color3(0.12, 0.12, 0.12);
+    this.asteroidMaterial.emissiveColor = Color3.Black();
   }
 
   public async initialize(

@@ -60,10 +60,10 @@ function loadVolumes(): AudioVolumeSettings {
   }
 }
 
-let activeManager: AudioManager | null = null;
+const registry: { active: AudioManager | null } = { active: null };
 
 export function getActiveAudioManager(): AudioManager | null {
-  return activeManager;
+  return registry.active;
 }
 
 export class AudioManager {
@@ -78,7 +78,7 @@ export class AudioManager {
 
   constructor() {
     this.volumes = loadVolumes();
-    activeManager = this;
+    registry.active = this;
   }
 
   getVolumes(): AudioVolumeSettings {
@@ -218,7 +218,7 @@ export class AudioManager {
   dispose(): void {
     this.stopMusic();
     this.sfxCache.clear();
-    if (activeManager === this) activeManager = null;
+    if (registry.active === this) registry.active = null;
   }
 
   private async tryPlayMusic(): Promise<void> {

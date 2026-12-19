@@ -38,7 +38,7 @@ export class QuestDialogUI {
       "questDialog",
       520,
       360,
-      { zIndex: MODAL_Z_INDEX, showClose: false }
+      { zIndex: MODAL_Z_INDEX, showClose: false },
     );
     this.overlay = shell.overlay;
     this.titleText = shell.title;
@@ -50,7 +50,7 @@ export class QuestDialogUI {
       "questDeclineBtn",
       "Позже",
       "secondary",
-      130
+      130,
     );
     declineBtn.onPointerClickObservable.add(() => {
       this.hide();
@@ -62,7 +62,7 @@ export class QuestDialogUI {
       "questAcceptBtn",
       "Принять",
       "primary",
-      160
+      160,
     );
     acceptBtn.onPointerClickObservable.add(() => {
       this.hide();
@@ -74,11 +74,11 @@ export class QuestDialogUI {
   show(
     content: QuestDialogContent,
     onAccept: () => void,
-    onDecline?: () => void
+    onDecline?: () => void,
   ): void {
     this.onAccept = onAccept;
     this.onDecline = onDecline;
-    this.titleText.text = content.title;
+    this.titleText.text = content.title.toUpperCase();
     const destLine = content.destinationName
       ? `\n\nПланета назначения: ${content.destinationName}`
       : "";
@@ -247,7 +247,7 @@ export class QuestHudUI {
   /** Крупное предупреждение (повреждение груза и т.п.). */
   showAlert(text: string): void {
     this.alertMode = true;
-    this.container.width = "min(620px, 90%)";
+    this.container.width = "85%";
     this.container.height = "64px";
     this.container.background = "rgba(80, 12, 20, 0.96)";
     this.container.color = GuiStyles.colors.danger;
@@ -292,10 +292,10 @@ export class PackageChoiceDialogUI {
       "packageChoice",
       520,
       320,
-      { zIndex: MODAL_Z_INDEX }
+      { zIndex: MODAL_Z_INDEX },
     );
     this.overlay = shell.overlay;
-    shell.title.text = "Выберите посылку";
+    shell.title.text = "ВЫБЕРИТЕ ПОСЫЛКУ";
     shell.closeButton.onPointerClickObservable.add(() => {
       this.hide();
       this.onCancel?.();
@@ -311,7 +311,7 @@ export class PackageChoiceDialogUI {
       "pkgSimple",
       "Обычная",
       "primary",
-      150
+      150,
     );
     simpleBtn.onPointerClickObservable.add(() => {
       this.hide();
@@ -323,7 +323,7 @@ export class PackageChoiceDialogUI {
       "pkgFragile",
       "Хрупкая",
       "warning",
-      150
+      150,
     );
     fragileBtn.onPointerClickObservable.add(() => {
       this.hide();
@@ -335,7 +335,7 @@ export class PackageChoiceDialogUI {
       "pkgCancel",
       "Отмена",
       "secondary",
-      110
+      110,
     );
     cancelBtn.onPointerClickObservable.add(() => {
       this.hide();
@@ -347,7 +347,7 @@ export class PackageChoiceDialogUI {
   show(
     onSimple: () => void,
     onFragile: () => void,
-    onCancel?: () => void
+    onCancel?: () => void,
   ): void {
     this.onSimple = onSimple;
     this.onFragile = onFragile;
@@ -377,10 +377,10 @@ export class QuestCompletedListUI {
       "questList",
       520,
       420,
-      { zIndex: MODAL_Z_INDEX }
+      { zIndex: MODAL_Z_INDEX },
     );
     this.overlay = shell.overlay;
-    shell.title.text = "Выполненные задания";
+    shell.title.text = "ВЫПОЛНЕННЫЕ ЗАДАНИЯ";
     shell.closeButton.onPointerClickObservable.add(() => this.hide());
 
     this.listText = createModalBodyText("questListBody", 260);
@@ -396,7 +396,10 @@ export class QuestCompletedListUI {
     // shell.footer.addControl(closeBtn);
   }
 
-  show(records: readonly QuestCompletionRecord[], formatTime: (s: number) => string): void {
+  show(
+    records: readonly QuestCompletionRecord[],
+    formatTime: (s: number) => string,
+  ): void {
     if (records.length === 0) {
       this.listText.text = "Пока нет выполненных заданий.";
     } else {
@@ -405,7 +408,7 @@ export class QuestCompletedListUI {
           (r, i) =>
             `${i + 1}. ${r.title} ✓\n` +
             `   Время: ${formatTime(r.elapsedSeconds)} | Чистота: ${r.cleanliness}%\n` +
-            (r.detail ? `   ${r.detail}\n` : "")
+            (r.detail ? `   ${r.detail}\n` : ""),
         )
         .join("\n");
     }
@@ -430,10 +433,10 @@ export class GameCompletionUI {
       "gameCompletion",
       560,
       480,
-      { zIndex: MODAL_Z_INDEX, showClose: false }
+      { zIndex: MODAL_Z_INDEX, showClose: false },
     );
     this.overlay = shell.overlay;
-    shell.title.text = "Все задания выполнены!";
+    shell.title.text = "ВСЕ ЗАДАНИЯ ВЫПОЛНЕНЫ!";
     shell.title.color = GuiStyles.colors.success;
 
     this.statsText = createModalBodyText("completionStats", 280);
@@ -444,7 +447,7 @@ export class GameCompletionUI {
       "completionClose",
       "Отлично!",
       "primary",
-      160
+      160,
     );
     closeBtn.onPointerClickObservable.add(() => this.hide());
     shell.footer.addControl(closeBtn);

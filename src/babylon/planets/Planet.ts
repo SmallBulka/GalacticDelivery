@@ -1,3 +1,4 @@
+import { atmosphereScale } from "../scenes/SolarMaterials";
 import {
   Color3,
   GlowLayer,
@@ -6,6 +7,7 @@ import {
   PhysicsAggregate,
   PhysicsShapeType,
   Scene,
+  ShaderMaterial,
   StandardMaterial,
   Texture,
   Vector3,
@@ -39,7 +41,7 @@ export class Planet {
   constructor(
     private scene: Scene,
     options: PlanetCreateOptions,
-    sharedAtmosphereMaterial: StandardMaterial
+    sharedAtmosphereMaterial: ShaderMaterial
   ) {
     this.id = `planet_${planetIdCounter++}`;
     this.diameter = options.diameter;
@@ -54,7 +56,7 @@ export class Planet {
     this.mesh.position = new Vector3(options.x, options.y, options.z);
 
     const planetMaterial = new StandardMaterial(`${this.id}_mat`, scene);
-    planetMaterial.diffuseColor = new Color3(0.8, 0.8, 0.8);
+    planetMaterial.diffuseColor = new Color3(0.68, 0.8, 0.96);
     planetMaterial.specularColor = new Color3(0.1, 0.1, 0.1);
     planetMaterial.specularPower = 5;
     planetMaterial.roughness = 0.85;
@@ -69,7 +71,7 @@ export class Planet {
 
     this.mesh.material = planetMaterial;
 
-    const atmosphereSize = options.diameter * 1.5;
+    const atmosphereSize = options.diameter * atmosphereScale;
     this.atmosphere = MeshBuilder.CreateSphere(
       `${this.id}_atmo`,
       { diameter: atmosphereSize, segments: 32 },
@@ -96,22 +98,19 @@ export class Planet {
     return this.diameter / 2;
   }
 
-  /** Радиус сферы атмосферы (diameter × 1.5 от центра планеты). */
+  /** Игровая зона задания независима от видимой оболочки. */
   getAtmosphereRadius(): number {
     return this.radius * 1.5;
   }
 
   markQuestTarget(role: QuestMarkerRole, glowLayer: GlowLayer): void {
     this.questRole = role;
-    const sharedAtmo = this.atmosphere.material as StandardMaterial;
     this.questMarker = new PlanetQuestMarker(
       this.scene,
       this.mesh,
       this.radius,
       role,
-      glowLayer,
-      this.atmosphere,
-      sharedAtmo
+      glowLayer
     );
   }
 
